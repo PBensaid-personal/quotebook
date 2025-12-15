@@ -1,5 +1,5 @@
 /* ========================================
-   QUOTEBOOK - FULLPAGE STYLES
+   WAFFLE - FULLPAGE STYLES
    Specific styles for fullpage.html viewer
    ======================================== */
 
@@ -67,21 +67,170 @@ body {
 }
 
 .logo-icon {
-  width: 31px;
-  height: 31px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
+  transition: all var(--transition-fast);
 }
 
-.logo:hover .logo-icon #notepad path {
-  fill: var(--color-dark-blue);
+/* Grid icon default state - not dimmed */
+.logo-icon {
+  stroke: var(--color-dark-blue);
 }
 
-.logo-icon #notepad path {
-  fill: hsl(216, 5%, 64%);
+/* Hide all squares by default */
+.logo-icon .square {
+  opacity: 0;
+  transition: opacity 0.1s ease;
 }
 
-.logo-icon #quotes path {
-  fill: var(--color-primary);
+/* Show only squares 2, 4, 9 by default */
+.logo-icon .square-2,
+.logo-icon .square-4,
+.logo-icon .square-9 {
+  opacity: 1;
+}
+
+/* LED terminal blinking animation on hover */
+@keyframes led-blink {
+  0% { /* Start: 2, 4, 9 */
+    --sq1: 0; --sq2: 1; --sq3: 0;
+    --sq4: 1; --sq5: 0; --sq6: 0;
+    --sq7: 0; --sq8: 0; --sq9: 1;
+  }
+  10% { /* Change top row: 3, 4, 9 */
+    --sq1: 0; --sq2: 0; --sq3: 1;
+    --sq4: 1; --sq5: 0; --sq6: 0;
+    --sq7: 0; --sq8: 0; --sq9: 1;
+  }
+  20% { /* Change middle row: 3, 6, 9 */
+    --sq1: 0; --sq2: 0; --sq3: 1;
+    --sq4: 0; --sq5: 0; --sq6: 1;
+    --sq7: 0; --sq8: 0; --sq9: 1;
+  }
+  30% { /* Change bottom row: 3, 6, 7 */
+    --sq1: 0; --sq2: 0; --sq3: 1;
+    --sq4: 0; --sq5: 0; --sq6: 1;
+    --sq7: 1; --sq8: 0; --sq9: 0;
+  }
+  40% { /* Change top row: 1, 6, 7 */
+    --sq1: 1; --sq2: 0; --sq3: 0;
+    --sq4: 0; --sq5: 0; --sq6: 1;
+    --sq7: 1; --sq8: 0; --sq9: 0;
+  }
+  50% { /* Change middle row: 1, 5, 7 */
+    --sq1: 1; --sq2: 0; --sq3: 0;
+    --sq4: 0; --sq5: 1; --sq6: 0;
+    --sq7: 1; --sq8: 0; --sq9: 0;
+  }
+  60% { /* Change bottom row: 1, 5, 8 */
+    --sq1: 1; --sq2: 0; --sq3: 0;
+    --sq4: 0; --sq5: 1; --sq6: 0;
+    --sq7: 0; --sq8: 1; --sq9: 0;
+  }
+  70% { /* Change top row: 2, 5, 8 */
+    --sq1: 0; --sq2: 1; --sq3: 0;
+    --sq4: 0; --sq5: 1; --sq6: 0;
+    --sq7: 0; --sq8: 1; --sq9: 0;
+  }
+  80% { /* Change middle row: 2, 4, 8 */
+    --sq1: 0; --sq2: 1; --sq3: 0;
+    --sq4: 1; --sq5: 0; --sq6: 0;
+    --sq7: 0; --sq8: 1; --sq9: 0;
+  }
+  90% { /* Change bottom row: 2, 4, 9 */
+    --sq1: 0; --sq2: 1; --sq3: 0;
+    --sq4: 1; --sq5: 0; --sq6: 0;
+    --sq7: 0; --sq8: 0; --sq9: 1;
+  }
+  100% { /* Back to start: 2, 4, 9 */
+    --sq1: 0; --sq2: 1; --sq3: 0;
+    --sq4: 1; --sq5: 0; --sq6: 0;
+    --sq7: 0; --sq8: 0; --sq9: 1;
+  }
+}
+
+.logo:hover .logo-icon .square-1 {
+  animation: led-blink-1 2s infinite step-end;
+}
+.logo:hover .logo-icon .square-2 {
+  animation: led-blink-2 2s infinite step-end;
+}
+.logo:hover .logo-icon .square-3 {
+  animation: led-blink-3 2s infinite step-end;
+}
+.logo:hover .logo-icon .square-4 {
+  animation: led-blink-4 2s infinite step-end;
+}
+.logo:hover .logo-icon .square-5 {
+  animation: led-blink-5 2s infinite step-end;
+}
+.logo:hover .logo-icon .square-6 {
+  animation: led-blink-6 2s infinite step-end;
+}
+.logo:hover .logo-icon .square-7 {
+  animation: led-blink-7 2s infinite step-end;
+}
+.logo:hover .logo-icon .square-8 {
+  animation: led-blink-8 2s infinite step-end;
+}
+.logo:hover .logo-icon .square-9 {
+  animation: led-blink-9 2s infinite step-end;
+}
+
+/* Individual square animations */
+@keyframes led-blink-1 {
+  0%, 10%, 20%, 30% { opacity: 0; }
+  40%, 50%, 60% { opacity: 1; }
+  70%, 80%, 90%, 100% { opacity: 0; }
+}
+
+@keyframes led-blink-2 {
+  0% { opacity: 1; }
+  10%, 20%, 30%, 40%, 50%, 60% { opacity: 0; }
+  70%, 80%, 90%, 100% { opacity: 1; }
+}
+
+@keyframes led-blink-3 {
+  0% { opacity: 0; }
+  10%, 20%, 30% { opacity: 1; }
+  40%, 50%, 60%, 70%, 80%, 90%, 100% { opacity: 0; }
+}
+
+@keyframes led-blink-4 {
+  0%, 10% { opacity: 1; }
+  20%, 30%, 40%, 50%, 60%, 70% { opacity: 0; }
+  80%, 90%, 100% { opacity: 1; }
+}
+
+@keyframes led-blink-5 {
+  0%, 10%, 20%, 30%, 40% { opacity: 0; }
+  50%, 60%, 70% { opacity: 1; }
+  80%, 90%, 100% { opacity: 0; }
+}
+
+@keyframes led-blink-6 {
+  0%, 10% { opacity: 0; }
+  20%, 30%, 40% { opacity: 1; }
+  50%, 60%, 70%, 80%, 90%, 100% { opacity: 0; }
+}
+
+@keyframes led-blink-7 {
+  0%, 10%, 20% { opacity: 0; }
+  30%, 40%, 50% { opacity: 1; }
+  60%, 70%, 80%, 90%, 100% { opacity: 0; }
+}
+
+@keyframes led-blink-8 {
+  0%, 10%, 20%, 30%, 40%, 50% { opacity: 0; }
+  60%, 70%, 80% { opacity: 1; }
+  90%, 100% { opacity: 0; }
+}
+
+@keyframes led-blink-9 {
+  0%, 10%, 20% { opacity: 1; }
+  30%, 40%, 50%, 60%, 70%, 80% { opacity: 0; }
+  90%, 100% { opacity: 1; }
 }
 
 /* ========================================

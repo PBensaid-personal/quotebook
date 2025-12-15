@@ -239,7 +239,7 @@ class EnhancedQuoteCollector {
   updateSheetNameDisplay() {
     const sheetNameElement = document.getElementById('save-button-sheet-name');
     if (sheetNameElement) {
-      sheetNameElement.textContent = this.currentSheetName || 'My quotes';
+      sheetNameElement.textContent = this.currentSheetName || 'My waffles';
     }
   }
 
@@ -266,9 +266,9 @@ class EnhancedQuoteCollector {
         const metadata = await response.json();
         this.allSheetNames = metadata.sheets.map(s => s.properties.title);
         
-        // If no sheet selected or selected sheet doesn't exist, use first sheet or 'My quotes'
+        // If no sheet selected or selected sheet doesn't exist, use first sheet or 'My waffles'
         if (!this.currentSheetName || !this.allSheetNames.includes(this.currentSheetName)) {
-          this.currentSheetName = this.allSheetNames.find(s => s === 'My quotes') || this.allSheetNames[0] || 'My quotes';
+          this.currentSheetName = this.allSheetNames.find(s => s === 'My waffles') || this.allSheetNames[0] || 'My waffles';
           await chrome.storage.local.set({ currentSheetName: this.currentSheetName });
         }
         this.updateSheetNameDisplay();
@@ -495,8 +495,8 @@ class EnhancedQuoteCollector {
       }
 
 
-      // Use current sheet name or default to 'My quotes'
-      const sheetName = this.currentSheetName || 'My quotes';
+      // Use current sheet name or default to 'My waffles'
+      const sheetName = this.currentSheetName || 'My waffles';
       const escapedSheetName = `'${sheetName.replace(/'/g, "''")}'`;
       
       // Fetch all data from the sheet to extract unique tags
@@ -844,10 +844,10 @@ class EnhancedQuoteCollector {
         }
       }
 
-      this.showStatus('Looking for existing Quotebook spreadsheet...', 'info');
+      this.showStatus('Looking for existing Waffle spreadsheet...', 'info');
 
-      // Search for existing Quotebook Collection spreadsheet (exact match, excluding trashed files)
-      const searchResponse = await fetch(`https://www.googleapis.com/drive/v3/files?q=name='Quotebook Collection' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false&fields=files(id,name,createdTime)`, {
+      // Search for existing Waffle Collection spreadsheet (exact match, excluding trashed files)
+      const searchResponse = await fetch(`https://www.googleapis.com/drive/v3/files?q=name='Waffle Collection' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false&fields=files(id,name,createdTime)`, {
         headers: { 'Authorization': `Bearer ${this.accessToken}` }
       });
 
@@ -859,7 +859,7 @@ class EnhancedQuoteCollector {
           // Sort by creation date (newest first)
           existingSheets.sort((a, b) => new Date(b.createdTime) - new Date(a.createdTime));
           
-          // Use the most recent Quotebook Collection spreadsheet
+          // Use the most recent Waffle Collection spreadsheet
           this.spreadsheetId = existingSheets[0].id;
           
           // Store only spreadsheet ID (Chrome Identity handles tokens)
@@ -877,7 +877,7 @@ class EnhancedQuoteCollector {
       }
 
       // No existing spreadsheet found, create a new one
-      this.showStatus('Creating new Quotebook spreadsheet...', 'info');
+      this.showStatus('Creating new Waffle spreadsheet...', 'info');
       
       const response = await fetch('https://sheets.googleapis.com/v4/spreadsheets', {
         method: 'POST',
@@ -887,11 +887,11 @@ class EnhancedQuoteCollector {
         },
         body: JSON.stringify({
           properties: {
-            title: 'Quotebook Collection'
+            title: 'Waffle Collection'
           },
           sheets: [{
             properties: {
-              title: 'My quotes'
+              title: 'My waffles'
             }
           }]
         })
@@ -909,7 +909,7 @@ class EnhancedQuoteCollector {
         // Add headers
         await this.addHeaders();
 
-        this.showStatus('New Quotebook spreadsheet created!', 'success');
+        this.showStatus('New Waffle spreadsheet created!', 'success');
         
         // Load sheet names and tags from the newly created spreadsheet (will be empty initially)
         await this.loadSheetNames();
@@ -1102,8 +1102,8 @@ class EnhancedQuoteCollector {
         price // Price column
       ];
 
-      // Use current sheet name or default to 'My quotes'
-      const sheetName = this.currentSheetName || 'My quotes';
+      // Use current sheet name or default to 'My waffles'
+      const sheetName = this.currentSheetName || 'My waffles';
       const escapedSheetName = `'${sheetName.replace(/'/g, "''")}'`;
 
       const response = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${this.spreadsheetId}/values/${escapedSheetName}!A:G:append?valueInputOption=RAW`, {
@@ -1173,8 +1173,8 @@ class EnhancedQuoteCollector {
         price // Price column
       ];
       
-      // Use current sheet name or default to 'My quotes'
-      const sheetName = this.currentSheetName || 'My quotes';
+      // Use current sheet name or default to 'My waffles'
+      const sheetName = this.currentSheetName || 'My waffles';
       const escapedSheetName = `'${sheetName.replace(/'/g, "''")}'`;
       
       // First, add the new row

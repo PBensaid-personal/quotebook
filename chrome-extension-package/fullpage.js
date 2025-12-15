@@ -1,4 +1,4 @@
-// Full page Quotebook interface
+// Full page Waffle interface
 
 // Icon SVGs as reusable constants
 const ICONS = {
@@ -115,7 +115,7 @@ class FullPageCollector {
             
             // If no sheet selected or selected sheet doesn't exist, use first sheet
             if (!this.currentSheetName || !this.allSheetNames.includes(this.currentSheetName)) {
-              this.currentSheetName = this.allSheetNames[0] || 'My quotes';
+              this.currentSheetName = this.allSheetNames[0] || 'My waffles';
               await chrome.storage.local.set({ currentSheetName: this.currentSheetName });
             }
             
@@ -216,7 +216,7 @@ class FullPageCollector {
       authButton.addEventListener("click", () => this.authenticateWithGoogle());
     }
     if (logo) {
-      logo.addEventListener("click", (e) => {
+      logo.addEventListener("click", async (e) => {
         e.preventDefault();
         // Clear all filters and return to full view
         document.getElementById("searchInput").value = "";
@@ -231,9 +231,9 @@ class FullPageCollector {
           this.updateFilterButtonAppearance(tagFilterContainer, document.getElementById("tagFilter"));
         }
 
-        // Reset to first page and reload content
+        // Reset to first page and reload fresh data from spreadsheet
         this.currentPage = 1;
-        this.applyFilters();
+        await this.loadContent();
 
         // Scroll to top
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -333,11 +333,11 @@ class FullPageCollector {
 
   async setupSpreadsheet() {
     try {
-      console.log("Looking for existing Quotebook spreadsheet...");
+      console.log("Looking for existing Waffle spreadsheet...");
 
-      // Search for existing Quotebook spreadsheets with more specific query
+      // Search for existing Waffle spreadsheets with more specific query
       const searchResponse = await fetch(
-        `https://www.googleapis.com/drive/v3/files?q=name='Quotebook Collection' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false&fields=files(id,name,createdTime)`,
+        `https://www.googleapis.com/drive/v3/files?q=name='Waffle Collection' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false&fields=files(id,name,createdTime)`,
         {
           headers: { Authorization: `Bearer ${this.accessToken}` },
         },
@@ -376,7 +376,7 @@ class FullPageCollector {
       }
 
       // No existing spreadsheet found, create a new one
-      console.log("Creating new Quotebook spreadsheet...");
+      console.log("Creating new Waffle spreadsheet...");
 
       const createResponse = await fetch(
         "https://sheets.googleapis.com/v4/spreadsheets",
@@ -388,12 +388,12 @@ class FullPageCollector {
           },
           body: JSON.stringify({
             properties: {
-              title: "Quotebook Collection",
+              title: "Waffle Collection",
             },
             sheets: [
               {
                 properties: {
-                  title: "My quotes",
+                  title: "My waffles",
                 },
               },
             ],
@@ -419,7 +419,7 @@ class FullPageCollector {
         },
       );
 
-      console.log("New Quotebook spreadsheet created!");
+      console.log("New Waffle spreadsheet created!");
       return spreadsheetId;
     } catch (error) {
       console.error("Failed to setup spreadsheet:", error);
@@ -458,7 +458,7 @@ class FullPageCollector {
     if (!dropdown || !buttonName) return;
 
     // Update button text
-    buttonName.textContent = this.currentSheetName || 'My quotes';
+    buttonName.textContent = this.currentSheetName || 'My waffles';
 
     // Clear dropdown
     dropdown.innerHTML = '';
@@ -906,7 +906,7 @@ class FullPageCollector {
       }
 
       // Use current sheet name, escape single quotes in sheet name
-      const sheetName = this.currentSheetName || 'My quotes';
+      const sheetName = this.currentSheetName || 'My waffles';
       const escapedSheetName = `'${sheetName.replace(/'/g, "''")}'`;
 
       const response = await fetch(
@@ -1183,7 +1183,7 @@ class FullPageCollector {
       );
 
       // Update the Done column (column H) in the spreadsheet
-      const sheetName = this.currentSheetName || 'My quotes';
+      const sheetName = this.currentSheetName || 'My waffles';
       const escapedSheetName = `'${sheetName.replace(/'/g, "''")}'`;
 
       const response = await fetch(
@@ -1912,7 +1912,7 @@ class FullPageCollector {
 
   loadColumnPreference() {
     // Try to load from localStorage
-    const saved = localStorage.getItem('quotebook-column-count');
+    const saved = localStorage.getItem('waffle-column-count');
     if (saved) {
       const count = parseInt(saved);
       // Validate the saved value
@@ -1925,7 +1925,7 @@ class FullPageCollector {
   }
 
   saveColumnPreference() {
-    localStorage.setItem('quotebook-column-count', this.columnCount.toString());
+    localStorage.setItem('waffle-column-count', this.columnCount.toString());
   }
 
   getMaxColumns() {
@@ -2081,10 +2081,10 @@ class FullPageCollector {
             <button class="action-btn done-btn ${item.done ? 'checked' : ''}" data-item-id="${item.id}" title="Mark ${item.done ? 'incomplete' : 'completed'}">
               ${ICONS.done}
             </button>
-            <button class="action-btn edit-btn" data-item-id="${item.id}" title="Edit quote">
+            <button class="action-btn edit-btn" data-item-id="${item.id}" title="Edit waffle">
               ${ICONS.edit}
             </button>
-            <button class="action-btn delete-btn" data-item-id="${item.id}" title="Delete quote">
+            <button class="action-btn delete-btn" data-item-id="${item.id}" title="Delete waffle">
               ${ICONS.trash}
             </button>
           </div>
